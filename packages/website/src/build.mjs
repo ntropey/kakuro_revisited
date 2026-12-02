@@ -20,7 +20,6 @@ const appPublic = join(here, '..', '..', 'app', 'public');
 
 const SITE = 'Kakuro Revisited';
 const SITE_URL = (process.env.SITE_URL ?? '').replace(/\/+$/, '');
-const REPO = 'https://github.com/ntropey/kakuro_revisited';
 const PUB_ID = ADSENSE_CLIENT.replace(/^ca-/, '');
 
 const esc = (s) =>
@@ -103,7 +102,6 @@ ${body}
       <a href="${root}privacy">Privacy</a>
       <a href="https://apps.microsoft.com/detail/9P9NXJ6MFLJQ" target="_blank" rel="noopener noreferrer">Microsoft Store</a>
       <a href="https://play.google.com/store/apps/details?id=com.revisitedlabs.kakuro" target="_blank" rel="noopener noreferrer">Google Play</a>
-      <a href="${REPO}">Source</a>
     </p>
     <p class="foot-links" style="font-size:.75rem;margin-top:8px">
       Part of <a href="https://revisitedlabs.com/" target="_blank" rel="noopener noreferrer"><strong>Revisited Labs</strong></a>:
@@ -556,11 +554,11 @@ add(
 <h2>Inspired by</h2>
 <p>The design owes a debt to the classic open-source Java Kakuro tools <em>crozzsum</em>, <em>kakurohelper</em> and <em>jkakuro</em>, and to the human-technique approach of Hodoku for Sudoku. The goal is the same: show the reasoning, not just the answer.</p>
 
-<h2>Open source</h2>
-<p>The source code is on <a href="${REPO}">GitHub</a> under GPL-3.0-or-later. Bug reports and pull requests are welcome.</p>
+<h2>License</h2>
+<p>Kakuro Revisited is free software licensed under GPL-3.0-or-later, distributed with no warranty.</p>
 
 <h2>Contact</h2>
-<p>Email <a href="mailto:support@revisitedlabs.com">support@revisitedlabs.com</a> or open an issue on <a href="${REPO}/issues">GitHub</a>. There is no mailing list and no account system.</p>`,
+<p>Email <a href="mailto:support@revisitedlabs.com">support@revisitedlabs.com</a>. There is no mailing list and no account system.</p>`,
   }),
 );
 
@@ -597,7 +595,7 @@ add(
 <p>Kakuro Revisited is a puzzle game suitable for all ages and collects no personal information from anyone.</p>
 
 <h2>Contact</h2>
-<p>Questions or requests can be sent to <a href="mailto:support@revisitedlabs.com">support@revisitedlabs.com</a> or filed on <a href="${REPO}/issues">GitHub</a>.</p>
+<p>Questions or requests can be sent to <a href="mailto:support@revisitedlabs.com">support@revisitedlabs.com</a>.</p>
 
 <h2>Changes</h2>
 <p>If this policy changes, the date below changes with it.</p>

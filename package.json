@@ -2,6 +2,7 @@
   "name": "kakuro-revisited",
   "private": true,
   "version": "0.0.0",
+  "author": "Revisited Labs <support@revisitedlabs.com>",
   "description": "Kakuro Revisited: a modern TypeScript Kakuro (Cross Sums) generator, human-step solver, trainer & AI Coach",
   "license": "GPL-3.0-or-later",
   "engines": {
