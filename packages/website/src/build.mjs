@@ -853,7 +853,7 @@ if (SITE_URL) {
     join(out, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`,
   );
-  writeFileSync(join(out, 'robots.txt'), `User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=no\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+  writeFileSync(join(out, 'robots.txt'), `User-agent: *\nContent-Signal: ai-train=no, search=yes, ai-input=yes\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
   const host = new URL(SITE_URL).host;
   if (host && !host.endsWith('github.io')) writeFileSync(join(out, 'CNAME'), `${host}\n`);
 }
@@ -881,6 +881,7 @@ writeFileSync(
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Signal: ai-train=no, search=yes, ai-input=yes
 
 /site.css
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
