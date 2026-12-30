@@ -7,7 +7,6 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, write
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { combinationsBody } from './combinations.mjs';
-import { ADSENSE_CLIENT, applyConsent } from './consent.mjs';
 import { kakuroDiagram, legend } from './diagram.mjs';
 import { LEARN } from './learn.mjs';
 import { MANUAL } from './manual.mjs';
@@ -20,7 +19,6 @@ const appPublic = join(here, '..', '..', 'app', 'public');
 
 const SITE = 'Kakuro Revisited';
 const SITE_URL = (process.env.SITE_URL ?? '').replace(/\/+$/, '');
-const PUB_ID = ADSENSE_CLIENT.replace(/^ca-/, '');
 
 const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -52,7 +50,6 @@ function page({ path, title, description, body, extraHead = '', noindex = false,
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="google-adsense-account" content="ca-pub-6409516653999633">
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
@@ -110,7 +107,7 @@ ${body}
       <a href="https://nonogramrevisited.com/" target="_blank" rel="noopener noreferrer">Nonogram Revisited</a> ·
       <a href="https://dolcecolore.com/" target="_blank" rel="noopener noreferrer">Dolce Colore</a>
     </p>
-    <p class="small">Kakuro puzzles are generated and solved in your browser. This site uses Google AdSense; see the <a href="${root}privacy">privacy policy</a> for details and for the cookie choice.</p>
+    <p class="small">Kakuro puzzles are generated and solved 100% locally in your browser with zero ads or tracking; see the <a href="${root}privacy">privacy policy</a>.</p>
   </div>
 </footer>
 </body>
@@ -568,9 +565,9 @@ add(
     path: 'privacy.html',
     title: 'Privacy policy',
     description:
-      'What Kakuro Revisited stores, what the advertising cookies do, and how to change your consent at any time.',
+      'What Kakuro Revisited stores locally in your browser. No ads, no tracking cookies, and no analytics.',
     body: `<h1>Privacy policy</h1>
-<p class="lede">Short version: the app keeps your games and settings in your own browser. The marketing pages load Google AdSense for visitors who consent. There is no account and no server that stores your puzzles.</p>
+<p class="lede">Short version: Kakuro Revisited keeps your games and settings in your own browser. There are zero ads, zero tracking cookies, zero analytics, and no account or server that stores your puzzles.</p>
 
 <h2>What the app stores</h2>
 <p>Kakuro Revisited stores the following in your browser's localStorage, on your device only:</p>
@@ -582,14 +579,12 @@ add(
 </ul>
 <p>None of this is sent anywhere. Clearing your browser data removes it.</p>
 
-<h2 id="cookies">Cookies and advertising</h2>
-<p>This website shows ads through Google AdSense (publisher ${esc(PUB_ID)}). Google and its partners may use cookies and similar technologies to serve ads, measure them and, where you consent, personalize them.</p>
-<p>Google Consent Mode v2 is used. Visitors in the European Economic Area, the United Kingdom and Switzerland see a consent message from Google's certified consent management platform before any advertising cookie is set, and advertising storage and personalization stay denied until they agree. Visitors elsewhere can reject advertising cookies with the Cookie settings button in the footer.</p>
-<p>You can change your choice at any time with the <strong>Cookie settings</strong> button in the footer. You can also manage Google's use of your data at <a href="https://myadssettings.google.com/">My Ad Center</a>, and read Google's practices at <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites that use its services</a>.</p>
-<p>The app under <a href="play/">/play/</a> is served from the same domain and the same consent script applies to it. The app itself sets no advertising cookies and makes no network requests after it has loaded, except to fetch its own files.</p>
+<h2 id="cookies">No cookies or advertising</h2>
+<p>Kakuro Revisited shows zero ads and does not use Google AdSense or any other advertising network. It sets no advertising or tracking cookies and does not show a consent banner because no third-party advertising or tracking scripts are loaded.</p>
+<p>The app under <a href="play/">/play/</a> runs entirely in your browser using only local game and settings state stored in <code>localStorage</code>, and makes no network requests after it has loaded except to fetch its own files.</p>
 
 <h2>Analytics</h2>
-<p>This site does not run a separate analytics product. Advertising measurement is covered by the consent choice above.</p>
+<p>This site does not run any analytics product or collect usage telemetry.</p>
 
 <h2>Children</h2>
 <p>Kakuro Revisited is a puzzle game suitable for all ages and collects no personal information from anyone.</p>
@@ -772,8 +767,6 @@ footer .foot{display:flex;flex-direction:column;gap:.6em}
 footer p{margin:0}
 .foot-links{display:flex;gap:16px;flex-wrap:wrap}
 .foot-links a{color:var(--muted)}
-footer .hc-settings{margin-top:6px}
-footer > .hc-settings{display:block;width:100%;max-width:var(--max);margin:8px auto 0;padding:0 20px;text-align:left}
 
 @media (max-width:820px){
   .hero{grid-template-columns:1fr;gap:24px}
@@ -835,11 +828,6 @@ for (const [pkg, id, w] of FONTS) {
 
 if (existsSync(appDist)) cpSync(appDist, join(out, 'play'), { recursive: true });
 else console.warn('packages/app/dist not found: the site is built without /play/');
-
-// Consent banner + consent-gated AdSense on all pages, including /play/.
-writeFileSync(join(out, 'ads.txt'), `google.com, ${PUB_ID}, DIRECT, f08c47fec0942fa0\n`);
-const touched = applyConsent(out);
-console.log(`consent banner added to ${touched} pages`);
 
 if (SITE_URL) {
   const urls = pages

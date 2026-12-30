@@ -1,6 +1,6 @@
 /*
  * Kakuro Revisited. GPL-3.0-or-later; see LICENSE.
- * Builds the site, then asserts on the output: pages, links, diagrams, consent, sitemap and spelling.
+ * Builds the site, then asserts on the output: pages, links, diagrams, zero-ads policy, sitemap and spelling.
  */
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -67,17 +67,15 @@ test('internal links resolve', () => {
   assert.deepEqual(bad, [], 'broken internal links');
 });
 
-test('every page carries the consent loader and the AdSense gate', () => {
+test('every page puts charset in the first 1024 bytes and ships zero ads or consent scripts', () => {
+  assert.ok(!existsSync(join(dist, 'ads.txt')), 'ads.txt must not be emitted');
+  const forbidden = /adsbygoogle|googlesyndication|ca-pub-|googlefc|kakuro-consent|Cookie settings/i;
   for (const page of [...allPages(), 'play/index.html']) {
     const text = html(page);
-    assert.ok(text.includes('kakuro-consent'), `${page} has no consent script`);
     const charsetAt = text.toLowerCase().indexOf('<meta charset');
     assert.ok(charsetAt > 0 && charsetAt < 1024, `${page}: the charset meta must be in the first 1024 bytes`);
-    assert.ok(charsetAt < text.indexOf('kakuro-consent'), `${page}: the consent script must follow the charset`);
+    assert.doesNotMatch(text, forbidden, `${page} must not contain ad or consent markers`);
   }
-  assert.ok(html('index.html').includes('kakuro-consent-settings'), 'no cookie settings button in the footer');
-  const ads = readFileSync(join(dist, 'ads.txt'), 'utf8');
-  assert.match(ads, /^google\.com, pub-\d+, DIRECT, [0-9a-f]{16}$/m);
 });
 
 test('the sitemap and robots file list the pages', () => {

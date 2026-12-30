@@ -61,12 +61,12 @@ Before finishing a change, run `pnpm typecheck` and `pnpm test`, and the affecte
 - **Game logic is pure.** `packages/app/src/game.ts` and `store.ts` are pure and unit-tested; keep
   UI concerns out of them and put new React state in a hook rather than in `App.tsx`.
 - **The website is generated.** `packages/website/src/build.mjs` writes every page from string
-  literals and emits no separate JS assets (scripts are inlined, e.g. `gate.mjs`, `consent.mjs`).
+  literals and emits no separate JS assets (scripts are inlined, e.g. `gate.mjs`).
   `/play/` is the app's own Vite build copied verbatim.
 - **Stored values are a contract.** Settings, saved games, the library and the game mode live in the
   browser's localStorage. Do not rename stored keys without a migration.
-- **Ads load only after consent.** `consent.mjs` adds the banner and regional Google Consent Mode v2
-  defaults to every site page.
+- **Zero ads or tracking.** The site and app load no advertising scripts, no consent banner, no
+  tracking cookies, and no analytics; do not reintroduce AdSense, `ads.txt`, or monetization code.
 
 ## Coding conventions
 
